@@ -5,12 +5,13 @@ angular.module('OrderCloud-ProductMatrix')
   .controller('ProductMatrixCtrl', ProductMatrixCtrl)
   .factory('ProductMatrix', ProductMatrix)
   .filter('definesvariant', definesvariant)
-  .filter('orderobjectby', orderobjectby);
+    .filter('orderobjectby', orderobjectby)
+;
 
 function productmatrix() {
   return {
     restrict: 'E',
-    scope: {
+        scope:{
       matrixitem: '='
     },
     template: template,
@@ -21,7 +22,7 @@ function productmatrix() {
     return [
       '<style>.matrix-grid > div {padding: 0;}.matrix-grid > div > div {text-align: center;height: 50px;padding: 10px 5px;}.matrix-grid > div > div:nth-of-type(even) {background-color: #f5f5f5;}.matrix-grid > div:last-of-type > div {padding: 5px;}.matrix-grid > div:last-of-type > div input {text-align: center;}.qty-invalid{border-color: #d9534f;-webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,0.075);box-shadow: inset 0 1px 1px rgba(0,0,0,0.075);color: #ccc;}</style>',
       '<form name="matrixSpecForm" novalidate="">',
-      '<div class="form-group" ng-repeat="s in product.Specs | onproperty:[{Property: \'CanSetForLineItem\', Value: true}]">', //Removed '' | definesvariant' for upload variable spec to work
+            '<div class="form-group" ng-repeat="s in product.Specs | onproperty:[{Property: \'CanSetForLineItem\', Value: true}]">', //Removed '' | definesvariant' for upload variable spec to work $ak
       '<customfilefield customfield="s" ng-if="s.ControlType == \'File\'"></customfilefield>',
       '<customtextfield customfield="s" ng-if="s.ControlType == \'Text\'"></customtextfield>',
       '<customselectionfield change="specChanged" customfield="s" ng-if="s.ControlType == \'Selection\'"></customselectionfield>',
@@ -67,7 +68,7 @@ function productmatrix() {
       '<button class="btn btn-success btn-block btn-lg" type="button" id="451_btn_orderadd" ng-disabled="qtyError || matrixSpecForm.$invalid" ng-click="addVariantsToOrder()">',
       '<loadingindicator ng-show="addToOrderIndicator" /><i ng-show="qtyError" class="fa fa-warning"></i> {{addToOrderText | r}}</button>',
       '</div>',
-      '<div class="NSGcenter"><p><em><strong>Total Piece Price will be recalculated in the cart.</strong></em></p></div>',
+            '<div class="text-center"><p><em><strong>Total Piece Price will be recalculated in the cart.</strong></em></p></div>', // Added for customer $ak
       '</form>'
     ].join('');
   }
@@ -91,7 +92,8 @@ function ProductMatrixCtrl($scope, $routeParams, $location, ProductDisplayServic
         $scope.product = lineItemEdit.Product;
         $scope.product.Specs = lineItemEdit.Specs;
         ProductMatrix.getMinMaxTotalQty($scope.product);
-      } else {
+            }
+            else{
         ProductMatrix.getMinMaxTotalQty($scope.product);
       }
       ProductMatrix.build($scope.product, $scope.currentOrder, lineItemEdit, function(matrix, specCount, spec1Name, spec2Name) {
@@ -102,8 +104,8 @@ function ProductMatrixCtrl($scope, $routeParams, $location, ProductDisplayServic
       });
     }
   }
-  $scope.$watch('matrixitem.Product', function(val) {
-    if (!val) return;
+    $scope.$watch('matrixitem.Product',function(val){
+        if(!val)return;
     init();
   });
 
@@ -120,9 +122,9 @@ function ProductMatrixCtrl($scope, $routeParams, $location, ProductDisplayServic
 
   function saveOrder() {
     Order.clearshipping($scope.currentOrder).save($scope.currentOrder,
-      function(o) {
+            function(o){
         $scope.$parent.$parent.user.CurrentOrderID = o.ID;
-        User.save($scope.$parent.$parent.user, function() {
+                User.save($scope.$parent.$parent.user, function(){
           $scope.addToOrderIndicator = true;
           $location.path('/cart');
         });
@@ -142,25 +144,27 @@ function ProductMatrixCtrl($scope, $routeParams, $location, ProductDisplayServic
     }
 
     if (!$scope.lineItemIndex) {
-      ProductMatrix.addToOrder($scope.comboVariants, $scope.product, function(lineItems) {
+                ProductMatrix.addToOrder($scope.comboVariants, $scope.product, function (lineItems) {
         $scope.addToOrderIndicator = true;
-        angular.forEach(lineItems, function(li) {
+                    angular.forEach(lineItems, function (li) {
           $scope.currentOrder.LineItems.push(li);
         });
         saveOrder($scope.currentOrder);
       });
-    } else {
+            }
+            else {
       $scope.addToOrderIndicator = true;
       if ($scope.specCount == 1) {
-        angular.forEach($scope.comboVariants, function(variant) {
+                    angular.forEach($scope.comboVariants, function (variant) {
           if (variant[0].Quantity) {
             $scope.currentOrder.LineItems[$scope.lineItemIndex].Quantity = variant[0].Quantity;
           }
         });
         saveOrder($scope.currentOrder);
-      } else {
-        angular.forEach($scope.comboVariants, function(group) {
-          angular.forEach(group, function(variant) {
+                }
+                else {
+                    angular.forEach($scope.comboVariants, function (group) {
+                        angular.forEach(group, function (variant) {
             if (variant.Quantity) {
               $scope.currentOrder.LineItems[$scope.lineItemIndex].Quantity = variant.Quantity;
             }
@@ -247,14 +251,13 @@ function ProductMatrixCtrl($scope, $routeParams, $location, ProductDisplayServic
 }
 
 ProductMatrix.$inject = ['$451', 'Variant'];
-
 function ProductMatrix($451, Variant) {
   function _then(fn, data, count, s1, s2) {
     if (angular.isFunction(fn))
       fn(data, count, s1, s2);
   }
 
-  var _getMinMaxTotalQty = function(product) {
+    var _getMinMaxTotalQty = function (product) {
     if (product.StaticSpecGroups && product.StaticSpecGroups.Matrix) {
       product.MinTotalQty = (product.StaticSpecGroups.Matrix.Specs.MinQty && product.StandardPriceSchedule.MinQuantity == 1) ? +(product.StaticSpecGroups.Matrix.Specs.MinQty.Value) : null;
       product.MaxTotalQty = (product.StaticSpecGroups.Matrix.Specs.MaxQty && !product.StandardPriceSchedule.MaxQuantity) ? +(product.StaticSpecGroups.Matrix.Specs.MaxQty.Value) : null;
@@ -287,7 +290,8 @@ function ProductMatrix($451, Variant) {
           specCombos[option.Value].push(combo);
         });
       });
-    } else if (defineVariantSpecCount == 2) {
+        }
+        else if (defineVariantSpecCount == 2) {
       angular.forEach(defineVariantSpecs, function(spec) {
         if (spec.DefinesVariant && !spec1Name) {
           spec1Name = spec.Name;
@@ -334,10 +338,7 @@ function ProductMatrix($451, Variant) {
     }
 
     function getVariantData(p, params, group) {
-      Variant.get({
-        'ProductInteropID': p.InteropID,
-        'SpecOptionIDs': params
-      }, function(variant) {
+            Variant.get({'ProductInteropID': p.InteropID, 'SpecOptionIDs': params}, function(variant){
         variant.DisplayName = [];
         variant.Markup = params.Markup;
         variant.tempSpecs = {};
@@ -372,12 +373,13 @@ function ProductMatrix($451, Variant) {
         if (variantCount == comboCount) {
           if (defineVariantSpecCount == 1) {
             //
-          } else if (defineVariantSpecCount == 2) {
+                    }
+                    else if (defineVariantSpecCount == 2) {
             //
           }
           _then(success, comboVariants, defineVariantSpecCount, spec1Name, spec2Name);
         }
-      }, function(ex) {
+            }, function(ex){
         //count variant even if it is not active
         variantCount++;
       });
@@ -390,15 +392,16 @@ function ProductMatrix($451, Variant) {
     var totalQty = 0;
 
 
-    angular.forEach(matrix, function(group) {
-      angular.forEach(group, function(variant) {
+        angular.forEach(matrix, function (group) {
+            angular.forEach(group, function (variant) {
         var qty = variant.Quantity;
         variant.QtyError = false;
 
         if (variant.Quantity) {
           if (!$451.isPositiveInteger(qty)) {
             qtyError += "<p>Please select a valid quantity for " + variant.DisplayName[0] + " " + (variant.DisplayName[1] ? variant.DisplayName[1] : "") + "</p>";
-          } else {
+                    }
+                    else {
             totalQty += +(variant.Quantity);
           }
         }
@@ -444,17 +447,17 @@ function ProductMatrix($451, Variant) {
           var liSpecs = {};
           for (var spec in product.Specs) {
             liSpecs[spec] = angular.copy(product.Specs[spec]);
-            if (!liSpecs[spec].Value) {
+                        if(!liSpecs[spec].Value){
               liSpecs[spec].Value = item.tempSpecs[spec] ? item.tempSpecs[spec].Value : null;
             }
           }
           var li = {
-            "PriceSchedule": product.StandardPriceSchedule,
-            "Product": product,
-            "Quantity": item.Quantity,
-            "Specs": liSpecs,
-            "Variant": item,
-            "qtyError": null
+                        "PriceSchedule":product.StandardPriceSchedule,
+                        "Product":product,
+                        "Quantity":item.Quantity,
+                        "Specs":liSpecs,
+                        "Variant":item,
+                        "qtyError":null
           }
           lineItems.push(li);
         }
@@ -504,10 +507,10 @@ function orderobjectby() {
     angular.forEach(items, function(item) {
       filtered.push(item);
     });
-    filtered.sort(function(a, b) {
+        filtered.sort(function (a, b) {
       return (a[field] > b[field] ? 1 : -1);
     });
-    if (reverse) filtered.reverse();
+        if(reverse) filtered.reverse();
     return filtered;
   };
 }

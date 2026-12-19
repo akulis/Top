@@ -1,6 +1,12 @@
 /* custom.css */
 /* Only overrides that differ from base.css belong in this file. */
 
+/* Sticky footer needs full height (the original store's bootstrap.css had this; the new one doesn't) */
+html,
+body {
+  height: 100%;
+}
+
 body {
   font-family: 'Open Sans', sans-serif;
 }
