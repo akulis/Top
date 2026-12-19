@@ -1,0 +1,303 @@
+/* custom.css */
+/* Only overrides that differ from base.css belong in this file. */
+
+body {
+  font-family: 'Open Sans', sans-serif;
+}
+
+body a {
+  color: #ed1c24;
+}
+
+/* Jumbo Header Home Page */
+.jumboHeaderText {
+  text-align: center;
+  padding-top: 20px;
+  color: #FFFFFF;
+}
+
+/* Navbar Logo */
+.navLogo {
+  max-width: 100%;
+  max-height: 30px;
+}
+
+/* Footer Logo */
+.footerLogo {
+  max-width: 100%;
+  max-height: 75px;
+}
+
+.text-white {
+  color: #ffffff;
+}
+
+.TOPcenter {
+  text-align: center;
+}
+
+/* Alters image size on main product page - overrides same class in bootstrap-451.css */
+.product-image-large {
+  margin: 0 auto;
+  max-height: 400px;
+  max-width: 100%;
+}
+
+/* Check Out Buttons */
+.checkoutShopButton,
+.checkoutCancelButton {
+  font-size: 1.8vmax;
+  text-transform: uppercase;
+}
+
+.checkoutSaveButton,
+.checkoutCheckOutButton {
+  font-size: 1.5vmax;
+  text-transform: uppercase;
+}
+
+/* List Contact Us no bullets */
+.contactUsList h3 p ul li {
+  list-style-type: none;
+}
+
+/* Custom Option Page text bullets */
+.pageBullets ul li {
+  list-style-type: disc;
+}
+
+/* Changes size of images on category page */
+.thumbnail img {
+  max-height: 100px;
+  /* must match smallest size of thumbnail image */
+  max-width: 100%;
+  margin: 0 auto 15px;
+}
+
+/* Gives items a list style */
+.prod-desc-list-style ul {
+  list-style-type: circle;
+  margin-left: 25px;
+}
+
+/* Footer CSS */
+* {
+  margin: 0;
+}
+
+.TopFooter {
+  background-color: #f47920;
+  width: 100%;
+}
+
+.TopxsFooter {
+  background-color: #f47920;
+}
+
+.TopxxsFooter {
+  background-color: #f47920;
+  height: 150px;
+}
+
+.TopFooter a,
+.TopFooter p,
+.TopxsFooter a,
+.TopxsFooter p,
+.TopxxsFooter a,
+.TopxxsFooter p {
+  color: #ffffff;
+}
+
+.footLeft {
+  margin-top: 12px;
+}
+
+.xsFootLeft {
+  margin-top: 20px;
+  padding-bottom: 0px;
+  padding-left: 25px;
+}
+
+.xxsFootLeft {
+  margin-top: 25px;
+}
+
+.footRight {
+  padding-top: 3px;
+}
+
+.xsFootRight {
+  padding-top: 50px;
+}
+
+.xxsFootRight {
+  padding-top: 20px;
+}
+
+.socialFooter {
+  background-color: #dd5828;
+  padding: 10px 25px 0px 0px;
+}
+
+/* Social icons (base.css styles .text-left; this store uses .text-right) */
+.socialFooter>.text-right>.iconTrans {
+  color: #ffffff;
+}
+
+.socialFooter>.text-right>.iconTwitter:hover {
+  color: #00ACED !important;
+}
+
+.socialFooter>.text-right>.iconFacebook:hover {
+  color: #3B5998 !important;
+}
+
+.socialFooter>.text-right>.iconInstagram:hover {
+  color: #517fA4 !important;
+}
+
+.socialFooter>.text-right>.iconLinkedIn:hover {
+  color: #007BB6 !important;
+}
+
+/* Theme CSS Edits */
+.navbar-default {
+  background-color: #006b6b;
+}
+
+.container .navbar-nav li a {
+  color: #FFFFFF;
+}
+
+/* Navbar active / hover / open highlight color */
+.container .navbar-nav li.active>a,
+.container .navbar-nav li.active a:hover,
+.container .navbar-nav li.active a:focus,
+.navbar-default .navbar-nav .open>a,
+.navbar-default .navbar-nav .open>a:hover,
+.navbar-default .navbar-nav .open>a:focus,
+.navbar-nav li.dropdown li>a:focus {
+  background-color: #01a490;
+}
+
+.navbar-nav li.dropdown li>a:hover {
+  background-color: #01a490;
+  color: #FFFFFF;
+}
+
+.navbar .container .navbar-nav li.active .fa-caret-down {
+  color: #01a490;
+}
+
+/* Buttons */
+.btn-success {
+  background-color: #636466;
+  border-color: #636466;
+}
+
+.btn-success:hover {
+  background-color: #0060af;
+}
+
+/* Jumbotron */
+.jumbotron {
+  border-radius: 25px;
+  margin: 45px 10px -45px;
+  background-color: #ffffff;
+}
+
+h2 .jumbotron {
+  color: #FFFFFF;
+}
+
+/* Panels */
+.panel-primary .panel-heading .panel-title {
+  background-color: #a92b31;
+  color: #FFFFFF;
+}
+
+/* Alternate heading color */
+.panel-primary-orange {
+  background-color: #dd5828;
+  border-color: #cccccc;
+}
+
+.panel-primary-orange .panel-heading .panel-title {
+  color: #FFFFFF;
+}
+
+.panel-primary-orange>.panel-heading {
+  color: #ffffff;
+  background-color: #0c2a3a;
+  border-color: #cccccc;
+}
+
+.panel-primary-orange>.panel-heading+.panel-collapse .panel-body,
+.panel-primary-orange>.panel-heading+.panel-collapse .panel-category-list:not(.no-panels),
+.panel-primary-orange>.panel-heading+.panel-collapse .panel-product-list:not(.no-panels),
+.panel-primary-orange>.panel-heading+.panel-collapse .panel-lineitem,
+.panel-primary-orange>.panel-heading+.panel-collapse .panel-order-history,
+.panel-primary-orange>.panel-heading+.panel-collapse .panel-order-shipping-multiple {
+  border-top-color: #cccccc;
+}
+
+.panel-primary-orange>.panel-footer+.panel-collapse .panel-body,
+.panel-primary-orange>.panel-footer+.panel-collapse .panel-category-list:not(.no-panels),
+.panel-primary-orange>.panel-footer+.panel-collapse .panel-product-list:not(.no-panels),
+.panel-primary-orange>.panel-footer+.panel-collapse .panel-lineitem,
+.panel-primary-orange>.panel-footer+.panel-collapse .panel-order-history,
+.panel-primary-orange>.panel-footer+.panel-collapse .panel-order-shipping-multiple {
+  border-bottom-color: #cccccc;
+}
+
+.panel.panel-primary-orange .panel-heading {
+  margin-top: 0;
+}
+/* End alternate heading color */
+
+.panel-default .panel-heading .panel-title {
+  background-color: #cdcdcd;
+}
+
+/* Rounded borders $ak */
+.panel-heading,
+.panel-title {
+  border-radius: 25px 25px 0px 0px;
+}
+
+.panel {
+  border-radius: 25px;
+}
+
+.address-list-view .panel,
+.ng-pristine .panel,
+.roundBorders {
+  border-radius: 25px 25px 0px 0px;
+}
+
+.order-search-view .panel {
+  border-radius: 25px;
+}
+
+.panel-category-list .well {
+  border-color: #ffffff;
+}
+
+/* Adjust product list border/backgrounds $ak */
+.panel-product-list {
+  border-radius: 0;
+  border-color: transparent;
+}
+
+.panel .panel-heading {
+  /* New store's bootstrap.css adds a 2px white strip above every panel heading */
+  border-top: 0;
+  padding: 0;
+}
+
+.dropup .caret,
+.navbar-fixed-bottom .dropdown .caret,
+.navbar-fixed-bottom .dropdown-mega .caret {
+  border-top: 0;
+  content: "";
+}
